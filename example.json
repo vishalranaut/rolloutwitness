@@ -1,0 +1,43 @@
+{
+  "domains": {
+    "plan": [
+      "free",
+      "pro"
+    ],
+    "region": [
+      "in",
+      "uk",
+      "us"
+    ]
+  },
+  "rules": [
+    {
+      "id": "pilot",
+      "when": {
+        "region": [
+          "in",
+          "uk"
+        ]
+      }
+    },
+    {
+      "id": "pro",
+      "when": {
+        "plan": [
+          "pro"
+        ]
+      }
+    },
+    {
+      "id": "blocked",
+      "when": {
+        "region": [
+          "uk"
+        ],
+        "plan": [
+          "free"
+        ]
+      }
+    }
+  ]
+}
