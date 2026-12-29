@@ -27,3 +27,15 @@ test("malformed or invalid input produces an error without partial JSON", () => 
     assert.ok(result.stderr.trim());
   }
 });
+
+test("reject invalid UTF-8 and accept a leading BOM", () => {
+  const bytes = Buffer.from(JSON.stringify({ ...example, note: "sample" }));
+  bytes[bytes.lastIndexOf("sample")] = 0xff;
+  const bad = cli(["-"], bytes);
+  assert.equal(bad.status, 1);
+  assert.equal(bad.stdout, "");
+  assert.ok(bad.stderr.trim());
+  const bom = cli(["-"], "\uFEFF" + JSON.stringify(example));
+  assert.equal(bom.status, 0, bom.stderr);
+  assert.deepEqual(JSON.parse(bom.stdout), solve(example));
+});
